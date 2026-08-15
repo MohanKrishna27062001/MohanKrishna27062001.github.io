@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohan Krishna Thiriveedhi — Backend Software Engineer</title>
+<style>
+  :root {
+    --ink: #0d1117;
+    --ink-soft: #1c2128;
+    --paper: #f6f8f5;
+    --paper-warm: #eef2ec;
+    --line: #d4dad0;
+    --muted: #5b6656;
+    --accent: #2f6f4e;      /* deep signal green */
+    --accent-bright: #3fb27f;
+    --amber: #c77b30;
+    --mono: "SF Mono", "JetBrains Mono", "Fira Code", ui-monospace, "Cascadia Code", Menlo, monospace;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  ::selection { background: var(--accent-bright); color: var(--ink); }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+
+  /* ---- eyebrow / mono labels ---- */
+  .mono-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* ---------- NAV ---------- */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(246,248,245,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 62px;
+  }
+  .brand {
+    font-family: var(--mono);
+    font-weight: 600;
+    font-size: 0.92rem;
+    letter-spacing: -0.01em;
+  }
+  .brand span { color: var(--accent); }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a::before { content: "// "; opacity: 0.4; }
+  @media (max-width: 720px) { .nav-links { display: none; } }
+
+  /* ---------- HERO ---------- */
+  header {
+    padding: 90px 0 70px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  /* faint grid backdrop = "systems" signature */
+  header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 44px 44px;
+    opacity: 0.35;
+    mask-image: radial-gradient(ellipse 80% 70% at 70% 30%, #000 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 70% 30%, #000 20%, transparent 75%);
+    pointer-events: none;
+  }
+  header .wrap { position: relative; }
+  .hero-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--accent);
+    border: 1px solid var(--line);
+    background: var(--paper-warm);
+    padding: 6px 12px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+  }
+  .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent-bright);
+    box-shadow: 0 0 0 0 rgba(63,178,127,0.6);
+    animation: pulse 2.4s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(63,178,127,0.55); }
+    70% { box-shadow: 0 0 0 9px rgba(63,178,127,0); }
+    100% { box-shadow: 0 0 0 0 rgba(63,178,127,0); }
+  }
+  h1 {
+    font-size: clamp(2.6rem, 6vw, 4.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+    max-width: 15ch;
+  }
+  h1 .grad {
+    background: linear-gradient(100deg, var(--accent) 20%, var(--accent-bright));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-sub {
+    margin-top: 26px;
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 54ch;
+  }
+  .hero-cta {
+    margin-top: 38px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+    transition: transform 0.15s, background 0.2s, color 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary { background: var(--accent); color: var(--paper); }
+  .btn-primary:hover { background: var(--ink); border-color: var(--ink); transform: translateY(-2px); }
+  .btn-ghost { color: var(--accent); background: transparent; }
+  .btn-ghost:hover { background: var(--paper-warm); transform: translateY(-2px); }
+
+  /* stat strip */
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 60px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--paper-warm);
+  }
+  .stat {
+    padding: 22px 20px;
+    border-right: 1px solid var(--line);
+  }
+  .stat:last-child { border-right: none; }
+  .stat .num {
+    font-family: var(--mono);
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .stat .num small { color: var(--accent); }
+  .stat .cap {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  @media (max-width: 720px) {
+    .stat-strip { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(2) { border-right: none; }
+    .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--line); }
+  }
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section { padding: 78px 0; border-bottom: 1px solid var(--line); }
+  .sec-head { margin-bottom: 46px; }
+  .sec-head h2 {
+    font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+    letter-spacing: -0.02em;
+    font-weight: 800;
+    margin-top: 8px;
+  }
+  .sec-head p { color: var(--muted); margin-top: 10px; max-width: 60ch; }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  @media (max-width: 820px) { .about-grid { grid-template-columns: 1fr; gap: 32px; } }
+  .about-body p { margin-bottom: 18px; color: var(--ink-soft); }
+  .about-body strong { color: var(--accent); font-weight: 600; }
+  .id-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--paper-warm);
+    font-family: var(--mono);
+    font-size: 0.82rem;
+  }
+  .id-card .id-top {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 14px 18px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .id-card .id-top .d { width: 11px; height: 11px; border-radius: 50%; }
+  .id-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .id-row:last-child { border-bottom: none; }
+  .id-row .k { color: var(--muted); }
+  .id-row .v { color: var(--ink); font-weight: 600; text-align: right; }
+
+  /* ---------- EXPERIENCE ---------- */
+  .xp-item {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 32px;
+    padding: 30px 0;
+    border-top: 1px solid var(--line);
+  }
+  .xp-item:first-of-type { border-top: none; }
+  @media (max-width: 720px) { .xp-item { grid-template-columns: 1fr; gap: 10px; } }
+  .xp-meta .role-time {
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+  .xp-meta .company {
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-top: 4px;
+  }
+  .xp-meta .loc { font-size: 0.82rem; color: var(--muted); }
+  .xp-body ul { list-style: none; }
+  .xp-body li {
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 10px;
+    color: var(--ink-soft);
+    font-size: 0.96rem;
+  }
+  .xp-body li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+  .xp-body .tag {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    background: var(--paper-warm);
+    border: 1px solid var(--line);
+    padding: 2px 8px;
+    border-radius: 5px;
+    margin: 3px 5px 0 0;
+    display: inline-block;
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .proj-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  @media (max-width: 780px) { .proj-grid { grid-template-columns: 1fr; } }
+  .proj-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 28px;
+    background: var(--paper-warm);
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .proj-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -20px rgba(13,17,23,0.35);
+    border-color: var(--accent);
+  }
+  .proj-card .pnum {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+  }
+  .proj-card h3 {
+    font-size: 1.28rem;
+    letter-spacing: -0.01em;
+    margin: 10px 0 6px;
+  }
+  .proj-card p { color: var(--ink-soft); font-size: 0.94rem; margin-bottom: 16px; }
+  .proj-card .hl {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--amber);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; }
+  .stack span {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    padding: 3px 8px;
+    border-radius: 5px;
+    background: var(--paper);
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skill-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  @media (max-width: 780px) { .skill-grid { grid-template-columns: 1fr; } }
+  .skill-col {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 22px;
+    background: var(--paper-warm);
+  }
+  .skill-col h4 {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .skill-col .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .skill-col .chips span {
+    font-size: 0.82rem;
+    padding: 5px 11px;
+    border-radius: 6px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+  }
+
+  /* ---------- ACHIEVEMENTS ---------- */
+  .ach-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 820px) { .ach-grid { grid-template-columns: 1fr; } }
+  .ach-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 26px;
+    position: relative;
+    background: var(--paper-warm);
+  }
+  .ach-card.feature {
+    background: linear-gradient(150deg, var(--ink), var(--ink-soft));
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .ach-card .medal {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber);
+    font-weight: 700;
+  }
+  .ach-card.feature .medal { color: var(--accent-bright); }
+  .ach-card h3 { font-size: 1.15rem; margin: 10px 0 8px; letter-spacing: -0.01em; }
+  .ach-card p { font-size: 0.9rem; color: var(--muted); }
+  .ach-card.feature p { color: #c7d0c9; }
+  .ach-card .big {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 1.5rem;
+    margin-top: 12px;
+  }
+  .ach-card.feature .big { color: var(--accent-bright); }
+
+  /* ---------- CONTACT ---------- */
+  .contact { text-align: center; padding: 96px 0; border-bottom: none; }
+  .contact h2 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    letter-spacing: -0.03em;
+    font-weight: 800;
+  }
+  .contact p { color: var(--muted); margin: 16px auto 34px; max-width: 46ch; }
+  .contact-links { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  footer {
+    padding: 30px 0;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--muted);
+    background: var(--ink);
+  }
+  footer .wrap { color: #8b968a; }
+
+  /* reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .dot { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">mohan<span>.</span>dev</div>
+    <div class="nav-links">
+      <a href="#about">about</a>
+      <a href="#experience">experience</a>
+      <a href="#projects">projects</a>
+      <a href="#skills">skills</a>
+      <a href="#achievements">achievements</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="hero-status"><span class="dot"></span> Available now · Open to relocation</div>
+    <h1>Backend engineer building <span class="grad">scalable, resilient</span> systems.</h1>
+    <p class="hero-sub">I'm Mohan Krishna Thiriveedhi — a Java &amp; Spring Boot developer with 3 years of experience shipping high-throughput microservices, secure APIs, and event-driven pipelines. MS in Computer Science, 4.0 GPA.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#contact">Get in touch →</a>
+      <a class="btn btn-ghost" href="#projects">View projects</a>
+    </div>
+
+    <div class="stat-strip">
+      <div class="stat"><div class="num">3<small>+</small></div><div class="cap">Years building backend systems</div></div>
+      <div class="stat"><div class="num">20<small>%</small></div><div class="cap">API latency reduction at scale</div></div>
+      <div class="stat"><div class="num">8<small>M</small></div><div class="cap">Records processed via Kafka</div></div>
+      <div class="stat"><div class="num">4.0</div><div class="cap">Master's GPA · CS @ KSU</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-body reveal">
+        <div class="mono-label">01 — About</div>
+        <h2 style="font-size:2rem;letter-spacing:-0.02em;margin:8px 0 20px;">Engineering for reliability, not just for green tests.</h2>
+        <p>I design and build backend systems in <strong>Java, Spring Boot, and Spring Security</strong>, with a focus on performance, security, and clean, testable code. My work spans microservices, REST API design, relational and NoSQL data modeling, and event-driven architecture with Apache Kafka.</p>
+        <p>At <strong>Tata Consultancy Services</strong>, I engineered microservices that cut API latency by 20% and secured APIs across three enterprise applications. As an intern at <strong>peopleHum</strong>, I built Kafka pipelines processing ~8M records and drove test coverage to 92% on a payment service.</p>
+        <p>I recently finished my <strong>MS in Computer Science at Kennesaw State University (4.0 GPA)</strong>, where I also taught object-oriented programming and data structures to 100+ students each semester as a Graduate Teaching Assistant. I build full-stack when I need to, and I use AI-assisted development tools as a real part of my workflow.</p>
+      </div>
+      <div class="id-card reveal">
+        <div class="id-top">
+          <span class="d" style="background:#ff5f56"></span>
+          <span class="d" style="background:#ffbd2e"></span>
+          <span class="d" style="background:#27c93f"></span>
+          <span style="margin-left:8px;opacity:0.7;">profile.json</span>
+        </div>
+        <div class="id-row"><span class="k">location</span><span class="v">Marietta, GA</span></div>
+        <div class="id-row"><span class="k">role</span><span class="v">Backend / Full-Stack SWE</span></div>
+        <div class="id-row"><span class="k">focus</span><span class="v">Java · Spring · Kafka</span></div>
+        <div class="id-row"><span class="k">degree</span><span class="v">MS CS · 4.0 GPA</span></div>
+        <div class="id-row"><span class="k">status</span><span class="v" style="color:var(--accent)">● immediate joiner</span></div>
+        <div class="id-row"><span class="k">relocation</span><span class="v">open</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="mono-label">02 — Experience</div>
+      <h2>Where I've shipped.</h2>
+    </div>
+
+    <div class="xp-item reveal">
+      <div class="xp-meta">
+        <div class="role-time">Jun 2023 — Jul 2024</div>
+        <div class="company">Software Engineer</div>
+        <div class="loc">Tata Consultancy Services · Kolkata, IN</div>
+      </div>
+      <div class="xp-body">
+        <ul>
+          <li>Engineered scalable microservices in Java &amp; Spring Boot, reducing API latency by 20% across high-throughput enterprise applications.</li>
+          <li>Designed and secured RESTful APIs with Spring Security and OAuth2, protecting sensitive data across 3 enterprise-level applications.</li>
+          <li>Refactored Oracle SQL queries and optimized data access with Hibernate/JPA for a 25% increase in retrieval speeds.</li>
+          <li>Built CI/CD pipelines with Jenkins and containerized services with Docker for reliable, repeatable deployments.</li>
+        </ul>
+        <div>
+          <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">OAuth2</span><span class="tag">Hibernate</span><span class="tag">Jenkins</span><span class="tag">Docker</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="xp-item reveal">
+      <div class="xp-meta">
+        <div class="role-time">Jan 2023 — Jun 2023</div>
+        <div class="company">Software Development Engineer — Intern</div>
+        <div class="loc">peopleHum Technologies · Bangalore, IN</div>
+      </div>
+      <div class="xp-body">
+        <ul>
+          <li>Implemented event-driven, multi-threaded message delivery with Apache Kafka and Spring WebFlux, processing ~8M data records.</li>
+          <li>Optimized MongoDB performance by integrating secondary hosts for read-only APIs, reducing primary database load.</li>
+          <li>Authored automated test cases achieving 92% coverage on a payment service, strengthening critical financial workflows.</li>
+          <li>Contributed to a Java 8 → Java 11 and Spring Boot upgrade across production microservices.</li>
+        </ul>
+        <div>
+          <span class="tag">Kafka</span><span class="tag">WebFlux</span><span class="tag">MongoDB</span><span class="tag">JUnit</span><span class="tag">Multithreading</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="xp-item reveal">
+      <div class="xp-meta">
+        <div class="role-time">Jan 2025 — May 2026</div>
+        <div class="company">Graduate Teaching Assistant</div>
+        <div class="loc">Kennesaw State University · Marietta, GA</div>
+      </div>
+      <div class="xp-body">
+        <ul>
+          <li>Led lab sections in Java, C#, and Python — teaching OOP, data structures, and design patterns to 100+ students per semester.</li>
+          <li>Ran code reviews and live-coding sessions reinforcing clean coding and object-oriented design principles.</li>
+        </ul>
+        <div>
+          <span class="tag">Java</span><span class="tag">C#</span><span class="tag">Python</span><span class="tag">Mentorship</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="mono-label">03 — Projects</div>
+      <h2>Things I've built end to end.</h2>
+      <p>Full-stack products and applied ML systems, taken from design through deployment.</p>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card reveal">
+        <div class="pnum">PROJECT_01</div>
+        <h3>ShopStack</h3>
+        <div class="hl">13+ REST endpoints · JWT auth · full-stack</div>
+        <p>A full-stack e-commerce platform spanning product catalog, cart, wishlist, checkout, authentication, and order management — with search, filtering, sorting, and pagination for scalable browsing.</p>
+        <div class="stack">
+          <span>Java</span><span>Spring Boot</span><span>Spring Security</span><span>JPA</span><span>PostgreSQL</span><span>React 19</span><span>TypeScript</span>
+        </div>
+      </div>
+      <div class="proj-card reveal">
+        <div class="pnum">PROJECT_02</div>
+        <h3>AI-Assisted Diabetic Retinopathy Screening</h3>
+        <div class="hl">99–100% accuracy · FastAPI inference</div>
+        <p>A deep-learning classification system on fundus images using ResNet-50, EfficientNet-B0, and ViT on the APTOS dataset, served through FastAPI REST endpoints for real-time inference. Presented at the Emory Global Diabetes Research Center DiaTech Demo.</p>
+        <div class="stack">
+          <span>Python</span><span>PyTorch</span><span>FastAPI</span><span>REST APIs</span><span>Claude Code</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="mono-label">04 — Stack</div>
+      <h2>Tools I reach for.</h2>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-col reveal">
+        <h4>Backend &amp; Frameworks</h4>
+        <div class="chips">
+          <span>Java</span><span>Spring Boot</span><span>Spring MVC</span><span>Spring Security</span><span>Hibernate/JPA</span><span>REST APIs</span><span>Microservices</span><span>OAuth2</span><span>JWT</span><span>WebFlux</span><span>Node.js</span>
+        </div>
+      </div>
+      <div class="skill-col reveal">
+        <h4>Data &amp; Messaging</h4>
+        <div class="chips">
+          <span>PostgreSQL</span><span>MySQL</span><span>Oracle SQL</span><span>MongoDB</span><span>Apache Kafka</span><span>Redis</span><span>Event-Driven Arch</span><span>Multithreading</span>
+        </div>
+      </div>
+      <div class="skill-col reveal">
+        <h4>DevOps &amp; Cloud</h4>
+        <div class="chips">
+          <span>Docker</span><span>AWS</span><span>Jenkins</span><span>CI/CD</span><span>Maven</span><span>Git</span><span>Linux</span>
+        </div>
+      </div>
+      <div class="skill-col reveal">
+        <h4>Languages</h4>
+        <div class="chips">
+          <span>Java</span><span>Python</span><span>C</span><span>JavaScript</span><span>TypeScript</span><span>SQL</span>
+        </div>
+      </div>
+      <div class="skill-col reveal">
+        <h4>Frontend</h4>
+        <div class="chips">
+          <span>React</span><span>TypeScript</span><span>HTML</span><span>CSS</span>
+        </div>
+      </div>
+      <div class="skill-col reveal">
+        <h4>Testing &amp; Tools</h4>
+        <div class="chips">
+          <span>JUnit</span><span>Selenium</span><span>Postman</span><span>Swagger/OpenAPI</span><span>JIRA</span><span>Agile/Scrum</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="mono-label">05 — Recognition</div>
+      <h2>Wins along the way.</h2>
+    </div>
+    <div class="ach-grid">
+      <div class="ach-card feature reveal">
+        <div class="medal">🏆 1st Place · Capgemini AI Hackathon 2026</div>
+        <h3>MycoMind — Agentic AI for reforestation</h3>
+        <p>Led a team to build an Agentic AI + GenAI system using IoT sensors, satellite data, and drone automation to guide reforestation decisions.</p>
+        <div class="big">40% → 94%</div>
+        <p style="margin-top:4px;">tree survival rate in testing</p>
+      </div>
+      <div class="ach-card reveal">
+        <div class="medal">Competitive Programming</div>
+        <h3>TCS CodeVita — Season 10</h3>
+        <p>Secured a global rank of 2998 among hundreds of thousands of participants worldwide.</p>
+        <div class="big" style="color:var(--amber)">#2998</div>
+        <p style="margin-top:4px;">global rank</p>
+      </div>
+      <div class="ach-card reveal">
+        <div class="medal">Problem Solving</div>
+        <h3>LeetCode — Top SQL 50</h3>
+        <p>Earned the Top SQL 50 badge, demonstrating strong command of query design and data manipulation.</p>
+        <div class="big" style="color:var(--amber)">SQL 50</div>
+        <p style="margin-top:4px;">badge earned</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="mono-label" style="text-align:center;">06 — Contact</div>
+      <h2>Let's build something reliable.</h2>
+      <p>I'm actively interviewing for backend and full-stack roles — open to relocation and available to start immediately. The fastest way to reach me is email.</p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:mohankrishnathiriveedhi27@gmail.com">✉ mohankrishnathiriveedhi27@gmail.com</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/mohankrishna-thiriveedhi-335255214" target="_blank" rel="noopener">in / LinkedIn</a>
+        <a class="btn btn-ghost" href="tel:+14048195786">☎ +1 404-819-5786</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">// designed &amp; built by Mohan Krishna Thiriveedhi · 2026</div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
